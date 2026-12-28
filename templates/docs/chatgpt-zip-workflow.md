@@ -51,8 +51,8 @@ git status
 git diff
 ```
 
-4. Run verification commands.
-5. Commit if the change is good.
+4. Run verification commands to verify the change.
+5. Only commit if the change is good.
 
 ## Delete behavior
 

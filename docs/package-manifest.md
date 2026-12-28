@@ -1,24 +1,3 @@
-# Package Manifest
+# Package manifest
 
-## Custom GPT configuration
-
-Instructions:
-
-- `gpt-configuration/instructions.txt`
-
-Conversation starters:
-
-- `gpt-configuration/conversation-starters.md`
-
-Upload these six files as GPT Knowledge:
-
-- `knowledge/agent-delivery-package-templates.md`
-- `knowledge/codex-agent-toml-templates.md`
-- `knowledge/script-templates.md`
-- `knowledge/validation-checklists.md`
-- `knowledge/gpt-setup-reference.md`
-- `knowledge/prompt-recipes.md`
-
-## Portable Chat package
-
-The portable package contains the same instructions, conversation starters, and six Knowledge files, plus `START-HERE.md`, `VERSION`, and `MANIFEST.json`.
+Canonical instruction: `canonical/instructions.md`. Starters: `canonical/conversation-starters/starters.md`. All six knowledge bundles in `knowledge/` provide templates, TOML, scripts, checks and prompt recipes. The maintained templates and fixtures are source resources. All six peer runtime distributions derive from this contract. The original Custom GPT target is historical and no longer built.

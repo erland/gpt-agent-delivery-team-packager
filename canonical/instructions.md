@@ -82,3 +82,6 @@ When summarizing results, mention:
 - .gitignore convention,
 - no default MCP/plugins,
 - assumptions or limitations.
+
+## Portable runtime execution
+Use the six Knowledge bundles, or the same named Skill references, depending on the host. The scripts described in those bundles are generated project payload, not automatically callable assistant tools. When filesystem/code execution is available, assemble the package in an isolated workspace and run the relevant generated validators against it; never run Codex implementation on the user’s behalf merely to package a project. If the host cannot read/write files or run validators, explain the limitation and provide instructions rather than claiming a ZIP or successful validation. Preserve the active-work file in the target repository when updating an existing package.
