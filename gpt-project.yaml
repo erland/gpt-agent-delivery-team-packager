@@ -1,0 +1,281 @@
+schema_version: 1
+project:
+  id: agent-delivery-team-packager
+  name: Agent Delivery Team Packager
+  language: en
+  description: Create and update project-root-ready agent delivery team ZIP packages,
+    with Codex-first roles, OpenCode-compatible guidance, validation and ChatGPT ZIP
+    workflows.
+development:
+  plan: docs/development-plan.md
+  status: project-status.yaml
+  human_readable_status: STATUS.md
+  status_schema: schemas/project-status.schema.json
+structure:
+  canonical_root: canonical
+  instructions:
+    path: canonical
+    required: true
+  conversation_starters:
+    path: canonical/conversation-starters
+    required: true
+  runtime_policy:
+    path: canonical/runtime-policy
+    required: false
+  knowledge:
+    path: knowledge
+  templates:
+    path: templates
+  schemas:
+    path: schemas
+  scripts:
+    path: scripts
+instructions:
+  canonical: canonical/instructions.md
+  single_source_of_truth: true
+  distribution_specific_instructions_are_generated: true
+knowledge_architecture:
+  canonical_root: knowledge
+runtime:
+  chat_zip:
+    enabled: true
+    bundle_distribution_engine: false
+    role: peer_distribution
+    allow_richer_runtime_than_custom_gpt: true
+    entrypoint: START-HERE.md
+    start_here_template: templates/START-HERE.chat.md.tpl
+    layout:
+      assistant: assistant
+      knowledge: knowledge
+      schemas: schemas
+      scripts: scripts
+      templates: templates
+      runtime: runtime
+    manifest:
+      required: true
+      checksums: true
+    deterministic_build: true
+    omit_empty_runtime_directories: true
+  claude:
+    enabled: true
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
+  opencode:
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+    skills:
+      enabled: true
+      directory: .opencode/skills
+  plugin:
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
+  custom_gpt:
+    enabled: false
+  primary: none
+skills:
+  contract_version: 1
+  schema: schemas/skill-contract.schema.json
+  mode: explicit
+  definitions:
+  - id: agent-delivery-team-packager
+    name: agent-delivery-team-packager
+    description: Create and update project-root-ready agent delivery team ZIP packages,
+      with Codex-first roles, OpenCode-compatible guidance, validation and ChatGPT
+      ZIP workflows.
+    references:
+    - knowledge/agent-delivery-package-templates.md
+    - knowledge/codex-agent-toml-templates.md
+    - knowledge/gpt-setup-reference.md
+    - knowledge/prompt-recipes.md
+    - knowledge/script-templates.md
+    - knowledge/validation-checklists.md
+    assets: []
+    scripts: []
+capabilities:
+  contract_version: 1
+  schema: schemas/capability-contract.schema.json
+  recommendation_mode: explicit
+  requirements:
+    filesystem:
+      read: required
+      write: required
+    code_execution:
+      level: recommended
+      reason: Assemble ZIPs and validate generated packages when supported.
+    shell:
+      level: optional
+    external_tools:
+      level: not_required
+    persistent_state:
+      level: recommended
+artifacts:
+  contract_version: 1
+  schema: schemas/artifact-contract.schema.json
+  outputs:
+    delivery_team_package:
+      kind: package
+      format: zip
+      requirement: required
+      persistence: persistent
+    validation_report:
+      kind: report
+      format: text
+      requirement: conditional
+      condition: Validators executable
+      persistence: persistent
+workspace_state:
+  contract_version: 1
+  schema: schemas/workspace-state-contract.schema.json
+  workspace:
+    requirement: recommended
+    persistence: preferred
+    portable: true
+    separate_from_assistant: true
+  state:
+    requirement: recommended
+    persistence: preferred
+    authority: workspace_file
+    format: markdown
+    path: templates/docs/active-work.md
+    conversation_fallback: false
+    description: Template for the target repository authority at docs/active-work.md;
+      the generated target repository, not this assistant source, stores active work.
+tools:
+  contract_version: 1
+  schema: schemas/tool-contract.schema.json
+  tools: []
+engine:
+  enabled: false
+build:
+  deterministic: true
+  create_manifest: true
+  create_checksums: true
+  build_project_zip: true
+  build_chat_zip: true
+  build_custom_gpt_zip: false
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_claude_plugin_zip: true
+  build_opencode_zip: true
+  build_plugin_zip: true
+  direct_downloads_without_github: true
+build_system:
+  runtime_target_contract: 2
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - plugin
+  runtime_targets:
+    chat:
+      runtime_id: chatgpt_chat
+      runtime_key: chat_zip
+      builder: chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
+      runtime_id: claude_project
+      runtime_key: claude
+      builder: claude
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      runtime_id: claude_plugin
+      runtime_key: claude_plugin
+      builder: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+    opencode:
+      runtime_id: opencode
+      runtime_key: opencode
+      builder: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    plugin:
+      runtime_id: openai_plugin
+      runtime_key: plugin
+      builder: plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - openai_plugin
+model_robustness:
+  level: guided
+  separate_model_instructions: false
+ci:
+  enabled: true
+  workflow: .github/workflows/build-distributions.yml
+release:
+  github:
+    enabled: true
+    workflow: .github/workflows/build-distributions.yml
+    version_source: github_release_tag

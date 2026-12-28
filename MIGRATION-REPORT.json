@@ -1,0 +1,130 @@
+{
+  "source": {
+    "repository": "erland/gpt-agent-delivery-team-packager",
+    "commit": "472e8e7b8f097b87806bae9f9f68a3db426f3561",
+    "version": "1.0.0",
+    "initial_inventory_class": "L0",
+    "source_unchanged": true
+  },
+  "target_version": "1.1.0",
+  "builder_version": "1.7.1",
+  "initial_inventory": {
+    "migration": {
+      "source_class": "L0",
+      "target_contract_version": 1,
+      "status": "manual_review"
+    },
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/agent-delivery-package-templates.md",
+        "knowledge/codex-agent-toml-templates.md",
+        "knowledge/gpt-setup-reference.md",
+        "knowledge/prompt-recipes.md",
+        "knowledge/script-templates.md",
+        "knowledge/validation-checklists.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/validate-active-work-profiles.py",
+        "scripts/validate-codex-agent-toml.py",
+        "scripts/validate-gitignore-convention.py",
+        "scripts/validate-zip-workflow-scripts.py",
+        "scripts/validate_distributions.py",
+        "templates/scripts/apply-chatgpt-zip.sh",
+        "templates/scripts/codex-next-step.sh",
+        "templates/scripts/codex-run-plan.sh",
+        "templates/scripts/validate-active-work-profiles.py",
+        "templates/scripts/validate-codex-agent-toml.py",
+        "templates/scripts/validate-gitignore-convention.py",
+        "templates/scripts/validate-zip-workflow-scripts.py",
+        "templates/scripts/zip-for-chatgpt.sh"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "note": "Automatic discovery picked payload templates/AGENTS.md incorrectly. Actual canonical source identified from README and original builder."
+  },
+  "canonical_source": "canonical/instructions.md",
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "status": "completed_locally"
+    },
+    {
+      "id": "model",
+      "status": "completed_locally"
+    },
+    {
+      "id": "engine",
+      "status": "completed_locally"
+    },
+    {
+      "id": "distributions",
+      "status": "completed_locally"
+    },
+    {
+      "id": "hygiene",
+      "status": "completed_locally"
+    },
+    {
+      "id": "final_verification",
+      "status": "completed_locally"
+    }
+  ],
+  "engine_migration": {
+    "canonical_engine_selftest": "pass",
+    "canonical_build_version": "1.7.1",
+    "project_specific_engine_required": false,
+    "reason": "Domain scripts are generated target project payload and validation, not assistant tools.",
+    "runtime_parity_status": "host_unverified"
+  },
+  "project_hygiene": {
+    "removed_paths": [
+      "gpt-configuration/conversation-starters.md",
+      "gpt-configuration/instructions.txt",
+      "portable/START-HERE.md"
+    ],
+    "modified_paths": [
+      ".github/workflows/build-distributions.yml",
+      ".gitignore",
+      "README.md",
+      "VERSION",
+      "docs/package-manifest.md",
+      "knowledge/agent-delivery-package-templates.md",
+      "knowledge/script-templates.md",
+      "scripts/build_distributions.py",
+      "scripts/validate-codex-agent-toml.py",
+      "scripts/validate_distributions.py",
+      "templates/docs/chatgpt-zip-workflow.md",
+      "templates/scripts/validate-codex-agent-toml.py"
+    ],
+    "removed_reason": {
+      "gpt-configuration/instructions.txt": "Moved to canonical/instructions.md with original behavior retained",
+      "gpt-configuration/conversation-starters.md": "Moved to canonical/conversation-starters/starters.md byte-for-byte",
+      "portable/START-HERE.md": "Superseded by canonical generated Chat entrypoint"
+    },
+    "domain_assets_preserved": true,
+    "build_scripts_replaced": true
+  },
+  "verification": {
+    "lint_errors": 0,
+    "lint_warning": "GP013 intentional prompt placeholders",
+    "domain_validators": 4,
+    "shell_syntax": "pass",
+    "runtime_builds": 6,
+    "distribution_validation": "pass",
+    "generated_delivery_validation": "pass",
+    "zip_crc_and_sha256": "pass",
+    "nested_zip": "none",
+    "github_ci": "pending",
+    "host_acceptance": "pending"
+  },
+  "release_ready": false,
+  "next_step": "Review ZIP via zip-GitHub, then verify CI and actual runtime hosts."
+}

@@ -1,41 +1,22 @@
-# Agent Delivery Team Packager GPT
+# Agent Delivery Team Packager
 
-This repository is the current source for the Agent Delivery Team Packager custom GPT and its portable ChatGPT package.
+Create and update project-root-ready agent delivery team ZIP packages, with Codex-first roles, OpenCode-compatible guidance, validation and ChatGPT ZIP workflows.
 
-## Current GPT configuration
+Project version: **1.1.0**. Build engine: **GPT Byggaren 1.7.1**, canonical installed files committed with the source.
 
-Use these files when configuring the Custom GPT:
+## Build and validate
 
-- `gpt-configuration/instructions.txt`
-- `gpt-configuration/conversation-starters.md`
-- the six files in `knowledge/`
-
-The current upload set is documented in `docs/package-manifest.md`.
-
-## Source assets
-
-`templates/` contains the maintained package templates and helper scripts used when evolving the GPT's generated delivery-team packages.
-
-`fixtures/minimal-fake-project/` is retained as a compact validation fixture. It is not GPT Knowledge.
-
-## Distribution packages
-
-Build and validate locally with:
+Requires Python 3.11+ with PyYAML and jsonschema.
 
 ```bash
-python scripts/build_distributions.py
-python scripts/validate_distributions.py
+python -m pip install PyYAML jsonschema
+python -B scripts/lint_gpt_project.py --project-root .
+python -B scripts/test_delivery_templates.py
+python -B scripts/build_distributions.py --project-root . --version "$(cat VERSION)"
+python -B scripts/validate_distributions.py --project-root .
+python -B scripts/validate_generated_delivery.py --project-root . --require-current-targets --project-zip "dist/agent-delivery-team-packager-project-$(cat VERSION).zip" --dist-dir dist
 ```
 
-This produces:
+Outputs: project ZIP and Chat, OpenAI Plugin, Claude Project, Claude Skills, Claude Plugin and OpenCode ZIPs, checksums and delivery manifest. The historical Custom GPT output is retired.
 
-- `agent-delivery-team-packager-custom-gpt-vX.Y.Z.zip`
-- `agent-delivery-team-packager-chat-vX.Y.Z.zip`
-
-Normal push, pull request, and manual workflow builds use the fallback version in `VERSION`.
-
-When a GitHub Release is published with a semantic-version tag such as `v1.1.0`, the release tag is the version source. The workflow builds and validates both packages and attaches them to the GitHub Release.
-
-## Repository hygiene
-
-Generated distributions, Python bytecode, `__pycache__` directories, and common local OS files are ignored and should not be committed.
+The `templates/` and `fixtures/` directories preserve the project delivery-team content. The generated package scripts belong to the target repository, not a separate assistant Engine. See [migration notes](docs/migration-notes.md) and [status](STATUS.md). GitHub Actions uses VERSION for CI and the published release tag for releases.

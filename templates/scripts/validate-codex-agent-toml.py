@@ -73,9 +73,9 @@ def validate_agent_file(path: Path) -> list[str]:
 
     sandbox_mode = data.get("sandbox_mode")
     if path.name in READ_ONLY_ROLES and sandbox_mode != "read-only":
-        errors.append(f"{path}: expected sandbox_mode = "read-only"")
+        errors.append(f'{path}: expected sandbox_mode = "read-only"')
     if path.name in WRITE_ROLES and sandbox_mode != "workspace-write":
-        errors.append(f"{path}: expected sandbox_mode = "workspace-write"")
+        errors.append(f'{path}: expected sandbox_mode = "workspace-write"')
 
     if path.name in ROLE_FILES:
         for forbidden in FORBIDDEN_TOP_LEVEL_HINTS:
